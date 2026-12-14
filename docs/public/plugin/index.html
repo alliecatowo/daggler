@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect the exact failed GitHub Actions attempt and review a private workflow repair before any GitHub change."
+    />
+    <title>Daggler | Review GitHub Actions fixes</title>
+    <link
+      rel="canonical"
+      href="https://alliecatowo.github.io/daggler/plugin/"
+    />
+    <meta
+      property="og:title"
+      content="Daggler · Inspect the failure. Review the fix."
+    />
+    <meta
+      property="og:description"
+      content="Follow a failed GitHub Actions attempt from step log to private YAML diff."
+    />
+    <link rel="icon" href="assets/daggler-mark.png" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="walkthrough.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="frame header-inner">
+        <a class="wordmark" href="index.html">
+          <img src="assets/daggler-mark.png" width="36" height="36" alt="" />
+          Daggler
+        </a>
+        <nav class="top-nav" aria-label="Main">
+          <a href="#walkthrough">Walkthrough</a>
+          <a href="../app/editor/">Workbench</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero-band" aria-labelledby="hero-title">
+        <div class="frame hero">
+          <div class="hero-content">
+            <p class="eyebrow">
+              <span class="preview-dot" aria-hidden="true"></span> GitHub
+              Actions in ChatGPT
+            </p>
+            <h1 id="hero-title">
+              Inspect the failure.<br />
+              <em>Review the fix.</em>
+            </h1>
+            <p class="hero-lead">
+              Open the exact failed GitHub Actions attempt and review a private
+              workflow repair before any GitHub change.
+            </p>
+            <div class="hero-actions">
+              <a class="button-primary" href="#walkthrough"
+                >Explore the example</a
+              >
+            </div>
+          </div>
+
+          <div class="specimen-wrap" id="walkthrough" tabindex="-1">
+            <div class="specimen" aria-label="Interactive example">
+              <div class="specimen-head">
+                <span class="terminal-mark" aria-hidden="true">&gt;_</span>
+                <span>sample / web-app</span>
+                <span class="fixture-label">Interactive fixture</span>
+              </div>
+              <div
+                class="steps"
+                role="tablist"
+                aria-label="Workflow walkthrough"
+                hidden
+              >
+                <button
+                  type="button"
+                  id="tab-run"
+                  role="tab"
+                  aria-controls="panel-run"
+                  aria-selected="true"
+                >
+                  Run evidence
+                </button>
+                <button
+                  type="button"
+                  id="tab-source"
+                  role="tab"
+                  aria-controls="panel-source"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  Source at commit
+                </button>
+                <button
+                  type="button"
+                  id="tab-draft"
+                  role="tab"
+                  aria-controls="panel-draft"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  Private diff
+                </button>
+              </div>
+
+              <section
+                class="step"
+                id="panel-run"
+                aria-labelledby="heading-run"
+              >
+                <div class="step-title">
+                  <div>
+                    <p class="step-kicker">CI / test</p>
+                    <h2 id="heading-run">Run 241 · Attempt 2</h2>
+                  </div>
+                  <span class="status status-failure">Failed</span>
+                </div>
+                <dl class="run-facts">
+                  <div>
+                    <dt>Commit</dt>
+                    <dd>4b12ac7</dd>
+                  </div>
+                  <div>
+                    <dt>Failed step</dt>
+                    <dd>Run unit tests</dd>
+                  </div>
+                </dl>
+                <div class="codebox">
+                  <div class="code-title">
+                    Failed-step log <span>Excerpt</span>
+                  </div>
+                  <div
+                    class="code-lines"
+                    aria-label="Three log lines from the fixture"
+                  >
+                    <code><span aria-hidden="true">17</span> $ npm test</code>
+                    <code class="code-error"
+                      ><span aria-hidden="true">18</span> sh: 1: vitest: not
+                      found</code
+                    >
+                    <code
+                      ><span aria-hidden="true">19</span> Process exited with
+                      code 127.</code
+                    >
+                  </div>
+                </div>
+              </section>
+
+              <section
+                class="step"
+                id="panel-source"
+                aria-labelledby="heading-source"
+              >
+                <div class="step-title">
+                  <div>
+                    <p class="step-kicker">CI / test</p>
+                    <h2 id="heading-source">Workflow at 4b12ac7</h2>
+                  </div>
+                  <span class="status status-neutral">Run source</span>
+                </div>
+                <dl class="run-facts">
+                  <div>
+                    <dt>Run</dt>
+                    <dd>241 · Attempt 2</dd>
+                  </div>
+                  <div>
+                    <dt>Evidence</dt>
+                    <dd>Install omits dev deps</dd>
+                  </div>
+                </dl>
+                <div class="codebox">
+                  <div class="code-title">.github/workflows/ci.yml</div>
+                  <div
+                    class="code-lines"
+                    aria-label="Three YAML lines from the fixture"
+                  >
+                    <code><span aria-hidden="true">12</span> steps:</code>
+                    <code class="code-error"
+                      ><span aria-hidden="true">13</span> &nbsp; - run: npm ci
+                      --omit=dev</code
+                    >
+                    <code
+                      ><span aria-hidden="true">14</span> &nbsp; - run: npm
+                      test</code
+                    >
+                  </div>
+                </div>
+              </section>
+
+              <section
+                class="step"
+                id="panel-draft"
+                aria-labelledby="heading-draft"
+              >
+                <div class="step-title">
+                  <div>
+                    <p class="step-kicker">CI / test</p>
+                    <h2 id="heading-draft">Review revision 1</h2>
+                  </div>
+                  <span class="status status-private">Private draft</span>
+                </div>
+                <dl class="run-facts">
+                  <div>
+                    <dt>Base</dt>
+                    <dd>4b12ac7</dd>
+                  </div>
+                  <div>
+                    <dt>GitHub writes</dt>
+                    <dd>None</dd>
+                  </div>
+                </dl>
+                <div class="codebox">
+                  <div class="code-title">.github/workflows/ci.yml</div>
+                  <div
+                    class="code-lines"
+                    aria-label="The fixture diff removes the omit dev flag"
+                  >
+                    <code class="code-error"
+                      ><span>-</span> &nbsp; - run: npm ci --omit=dev</code
+                    >
+                    <code class="code-add"
+                      ><span>+</span> &nbsp; - run: npm ci</code
+                    >
+                    <code><span>&nbsp;</span> &nbsp; - run: npm test</code>
+                  </div>
+                </div>
+              </section>
+              <p class="step-note" id="walkthrough-note">
+                Private review keeps any GitHub write or rerun separate.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="frame product" aria-labelledby="product-title">
+        <div class="section-intro">
+          <h2 id="product-title">From run to revision.</h2>
+          <p>
+            Follow the failure to the workflow YAML at that commit. Compare the
+            proposed revision with its base and use static diagnostics to review
+            the change before running CI.
+          </p>
+        </div>
+        <div class="evidence-grid">
+          <figure class="evidence-card">
+            <div class="evidence-art evidence-run">
+              <a
+                href="assets/failed.png"
+                aria-label="Open the full failed attempt capture"
+                ><img
+                  src="assets/failed.png"
+                  width="720"
+                  height="313"
+                  loading="lazy"
+                  alt="Daggler’s Typecheck card for sample/sandbox, run 89, attempt 2. It identifies step 3, Check types, as the failure."
+              /></a>
+            </div>
+            <figcaption>
+              <span class="caption-label">Daggler UI · fixture data</span>
+              <h3>Inspect an exact attempt</h3>
+              <p>
+                Confirm the attempt and failed step before reading the relevant
+                log excerpt.
+              </p>
+            </figcaption>
+          </figure>
+          <figure class="evidence-card">
+            <div class="evidence-art evidence-diff">
+              <a
+                class="diff-crop"
+                href="assets/workflow-diff.png"
+                aria-label="Open the full private draft capture"
+                ><img
+                  src="assets/workflow-diff.png"
+                  width="1002"
+                  height="432"
+                  loading="lazy"
+                  alt="Daggler review shows draft revision 1 and a unified diff adding a Node version matrix to ci.yml."
+              /></a>
+            </div>
+            <figcaption>
+              <span class="caption-label">Daggler UI · fixture data</span>
+              <h3>Review a private change</h3>
+              <p>
+                Compare the proposed YAML with its base before accepting the
+                draft. Static checks describe the draft. GitHub supplies the run
+                result.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="frame prompt-section" aria-labelledby="prompt-title">
+        <div class="prompt-card">
+          <div>
+            <h2 id="prompt-title">Start with an attempt link.</h2>
+            <p>
+              In a connected Daggler chat, paste a link to a GitHub Actions
+              attempt you can access, then add this prompt.
+            </p>
+          </div>
+          <div class="prompt-sample">
+            <p id="sample-prompt">
+              Inspect this GitHub Actions attempt, find the failed step, and
+              review a private workflow draft. Keep GitHub unchanged.
+            </p>
+            <button type="button" class="copy-button" hidden>
+              Copy prompt
+            </button>
+            <span class="sr-only" id="copy-status" role="status"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="frame site-footer">
+      <div>
+        <strong>Daggler</strong>
+        <p>Built by Allie and Skye</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../">Daggler docs</a>
+        <a href="../app/editor/">Standalone workbench</a>
+      </nav>
+    </footer>
+  </body>
+</html>
