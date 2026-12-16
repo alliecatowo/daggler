@@ -31,13 +31,16 @@ one. The diff changes exit
 00:47.600 --> 00:50.640
 one to a check that the fixture status is ready.
 
-00:55.900 --> 01:00.460
+00:55.230 --> 00:59.790
 I add a shell step called Report
 outcome, then save it to the draft.
 
-01:02.200 --> 01:06.720
-Next I remove Legacy probe.
-My new reporting step stays.
+01:00.100 --> 01:02.340
+I add Summary after Package.
+
+01:02.460 --> 01:07.100
+Then I remove Summary, and the
+dependency graph is back to four jobs.
 
 01:07.200 --> 01:09.840
 I use Move Up to reorder the steps,
