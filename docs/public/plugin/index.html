@@ -20,6 +20,12 @@
       property="og:description"
       content="Follow a failed GitHub Actions attempt from step log to private YAML diff."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://alliecatowo.github.io/daggler/plugin/" />
+    <meta property="og:image" content="https://alliecatowo.github.io/daggler/plugin/assets/graph-poster.png" />
+    <meta property="og:image:width" content="960" />
+    <meta property="og:image:height" content="540" />
+    <meta property="og:image:alt" content="Daggler’s workflow dependency graph inside ChatGPT Work" />
     <link rel="icon" href="assets/daggler-mark.png" />
     <link rel="stylesheet" href="site.css" />
     <script src="walkthrough.js" defer></script>
@@ -33,7 +39,8 @@
           Daggler
         </a>
         <nav class="top-nav" aria-label="Main">
-          <a href="#walkthrough">Walkthrough</a>
+          <a href="#demo">Demo</a>
+          <a href="#walkthrough">Example</a>
           <a href="../app/editor/">Workbench</a>
         </nav>
       </div>
@@ -56,9 +63,8 @@
               workflow repair before any GitHub change.
             </p>
             <div class="hero-actions">
-              <a class="button-primary" href="#walkthrough"
-                >Explore the example</a
-              >
+              <a class="button-primary" href="#demo">Watch the 90-second demo</a>
+              <a class="button-secondary" href="#walkthrough">Try the example</a>
             </div>
           </div>
 
@@ -316,9 +322,10 @@
           </div>
         </div>
       </section>
-      <section class="frame" aria-labelledby="demo-heading">
-        <h2 id="demo-heading">Watch the Daggler walkthrough</h2>
-        <video controls playsinline preload="metadata" width="960" height="540" style="width:100%;height:auto" poster="assets/graph-poster.png" aria-label="Narrated Daggler walkthrough with selected workflow views">
+      <section class="frame demo-section" id="demo" aria-labelledby="demo-heading" tabindex="-1">
+        <h2 id="demo-heading">See Daggler in ChatGPT Work</h2>
+        <p>Follow a failed Actions step to a private workflow repair. Recorded with a synthetic workflow and captions.</p>
+        <video controls playsinline preload="metadata" width="960" height="540" poster="assets/graph-poster.png" aria-label="Narrated Daggler walkthrough with selected workflow views">
           <source src="assets/graph-demo.mp4" type="video/mp4">
           <track kind="captions" srclang="en" label="English" src="assets/graph-demo.en.vtt" default>
         </video>
@@ -328,7 +335,12 @@
     <footer class="frame site-footer">
       <div>
         <strong>Daggler</strong>
-        <p>Built by Allie and Skye</p>
+        <p class="site-credits">
+          Built by <a href="https://www.linkedin.com/in/allie-cat/">Allison Coleman</a>
+          and <a href="https://www.linkedin.com/in/skye-w-756a3a251/">Skye Welch</a>.
+          Skye contributed to the workspace and graph selection.
+          <a href="https://allisons.dev/">Allison’s portfolio</a>
+        </p>
       </div>
       <nav aria-label="Footer">
         <a href="privacy.html">Privacy policy</a>
