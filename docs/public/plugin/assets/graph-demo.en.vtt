@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00.100 --> 00:05.460
+From failed CI to a change you can
+review, right inside ChatGPT Work.
+
+00:05.600 --> 00:09.920
+Open the interactive editor to work with
+the graph, the job, and the source.
+
+00:14.100 --> 00:19.860
+Select a job or an exact line. That
+context follows the question into ChatGPT.
+
+00:25.300 --> 00:30.260
+A real GitHub Actions attempt shows
+which step failed and what its log says.
+
+00:31.400 --> 00:37.000
+The log confirms an exit code of one. That
+was a deliberate failure in this sandbox.
+
+00:37.500 --> 00:43.180
+ChatGPT proposes a targeted change, then
+applies it to a private draft for review.
+
+00:44.000 --> 00:47.590
+The editor shows revision
+one. The diff changes exit
+
+00:47.600 --> 00:50.640
+one to a check that the fixture status is ready.
+
+00:55.900 --> 01:00.460
+I add a shell step called Report
+outcome, then save it to the draft.
+
+01:02.200 --> 01:06.720
+Next I remove Legacy probe.
+My new reporting step stays.
+
+01:07.200 --> 01:09.840
+I use Move Up to reorder the steps,
+
+01:12.200 --> 01:16.600
+Run actionlint, reopen the draft,
+and review the exact diff.
+
+01:19.200 --> 01:22.720
+The Daggler site has a walkthrough
+and an interactive example.
+
+01:24.150 --> 01:27.750
+Daggler was built by Allison
+Coleman and Skye Welch.
