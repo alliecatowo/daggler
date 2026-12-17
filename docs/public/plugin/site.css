@@ -505,6 +505,24 @@ h3 {
 .install-section h3 {
   font-size: 1.35rem;
   letter-spacing: -0.025em;
+  margin-bottom: 0.7rem;
+}
+.install-section p + h3 {
+  margin-top: 1.7rem;
+}
+.install-section p + p {
+  margin-top: 0.75rem;
+}
+.install-section code {
+  font: 0.89em/1.65 var(--mono);
+  overflow-wrap: anywhere;
+}
+.install-section pre {
+  padding: 1rem;
+  white-space: pre-wrap;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 0.55rem;
 }
 .install-section p {
   max-width: 30rem;

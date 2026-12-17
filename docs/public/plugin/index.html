@@ -27,7 +27,7 @@
     <meta property="og:image:height" content="540" />
     <meta property="og:image:alt" content="Daggler’s workflow dependency graph inside ChatGPT Work" />
     <link rel="icon" href="assets/daggler-mark.png" />
-    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="site.css?v=install-015" />
     <script src="walkthrough.js" defer></script>
   </head>
   <body>
@@ -69,7 +69,7 @@
             <p class="release-note">
               <strong>Daggler 0.1.5 is in marketplace review.</strong>
               We’re targeting December 25, 2026, subject to approval.
-              <a href="#install">How to install after release</a>
+              <a href="#install">Use Daggler today</a>
             </p>
           </div>
 
@@ -308,24 +308,58 @@
 
       <section class="frame install-section" id="install" aria-labelledby="install-title" tabindex="-1">
         <div>
-          <h2 id="install-title">Get Daggler in ChatGPT</h2>
+          <h2 id="install-title">Use Daggler today</h2>
+          <h3>Install locally in Codex</h3>
           <p>
-            We’ve submitted version 0.1.5 for review. While you wait,
-            <a href="#demo">watch the demo</a> or
-            <a href="#walkthrough">try the example</a> without connecting GitHub.
+            Inspect workflow YAML and check it without connecting GitHub.
+            You’ll need Git, <code>zip</code>, <a href="https://mise.jdx.dev/getting-started.html">mise</a>,
+            and a <a href="https://developers.openai.com/codex/cli/">Codex CLI</a>
+            that allows local plugins. Tested on macOS with CLI 0.175.0.
+          </p>
+          <pre><code>git clone https://github.com/alliecatowo/daggler-plugin.git
+cd daggler-plugin
+cat mise.toml</code></pre>
+          <p>Review the tasks before trusting the checkout. Then build and install the plugin.</p>
+          <pre><code>mise trust
+mise run bootstrap
+mise run plugin:pack
+codex plugin marketplace add .
+codex plugin add daggler@daggler-dev
+codex plugin list --marketplace daggler-dev</code></pre>
+          <p>
+            Look for <strong>installed, enabled</strong>. Keep this checkout and start a new
+            session here with <code>mise exec -- codex</code> so Node 24 is available.
+            Paste sample YAML and ask “Use Daggler to validate this workflow.”
+            <a href="https://github.com/alliecatowo/daggler-plugin#install-locally-in-codex">Full local setup</a>
           </p>
         </div>
         <div>
-          <h3>Once Daggler is available</h3>
+          <h3>Connect in ChatGPT on the web</h3>
+          <p>
+            Business admins and owners can add a custom server. Enterprise and Edu
+            admins, owners, and members granted <strong>Create plugins with MCPs</strong>
+            can also use this route.
+            <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">Check workspace permissions</a>
+          </p>
           <ol>
-            <li>Open <a href="https://chatgpt.com/plugins">Plugins</a> in the ChatGPT sidebar and search for <strong>Daggler</strong>.</li>
-            <li>Select Daggler, review the included apps, and choose <strong>Install plugin</strong> if shown.</li>
-            <li>If prompted, select <strong>Connect</strong>. Sign in with the GitHub account that can access your repository and review the permissions before authorizing.</li>
+            <li>Open <a href="https://chatgpt.com/plugins">Plugins</a> → <strong>+</strong> → <strong>Add custom MCP server</strong>. Name it Daggler.</li>
+            <li>Under <strong>Connection</strong>, enter <code>https://daggler-mcp.onrender.com/mcp</code> and choose mixed authentication for public tools and GitHub OAuth.</li>
+            <li>Review the warning. If you trust the server, select <strong>Create as a plugin</strong>, review the tools, and install it.</li>
+            <li>In a new chat, type <strong>@</strong>, select Daggler, and ask “Open Daggler.” For live runs, choose <strong>Browse GitHub</strong> and review permissions before signing in with your own GitHub account.</li>
           </ol>
           <p>
-            Availability depends on your plan, region, and workspace settings.
+            Live runs require a repository you can access through the Daggler GitHub App.
+            We verified public tools and the sign-in prompt. Personal GitHub sign-in
+            through this custom connection remains unverified.
+          </p>
+          <h3>After marketplace approval</h3>
+          <p>
+            Once listed, search for Daggler in Plugins, choose <strong>Install plugin</strong>
+            if shown, then <strong>Connect</strong> if prompted. Availability depends on
+            your plan, region, and workspace settings.
             <a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt">OpenAI’s plugin guide</a>
           </p>
+          <p>For a preview without setup, <a href="#demo">watch the demo</a> or <a href="#walkthrough">try the example</a>.</p>
         </div>
       </section>
 
