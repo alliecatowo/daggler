@@ -90,6 +90,10 @@ export function YamlPane() {
         if (suppressCursor.current) return;
         const path = analysisRef.current.sourceMap.pathAtLine(e.position.lineNumber);
         const sel = pathToSelection(path);
+        // A live inspector patch can move Monaco's cursor onto an unmapped
+        // line. Keep the current node selected until the user moves to another
+        // mapped workflow node instead of collapsing the inspector.
+        if (!sel) return;
         const key = selectionKey(sel);
         if (key !== lastSelKey.current) {
           lastSelKey.current = key;
