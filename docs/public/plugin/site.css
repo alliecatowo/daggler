@@ -178,6 +178,21 @@ h3 {
   gap: 1.25rem;
   flex-wrap: wrap;
 }
+.release-note {
+  margin-top: 1.35rem;
+  max-width: 32rem;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.release-note strong {
+  display: block;
+  color: var(--ink);
+}
+.release-note a,
+.install-section a {
+  color: var(--violet);
+  font-weight: 600;
+}
 .button-primary {
   background: var(--ink);
   color: #fff;
@@ -477,6 +492,34 @@ h3 {
   color: var(--muted);
 }
 
+.install-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+.install-section h2 {
+  font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+  margin-bottom: 0.85rem;
+}
+.install-section h3 {
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+.install-section p {
+  max-width: 30rem;
+  color: var(--muted);
+}
+.install-section ol {
+  padding-left: 1.35rem;
+}
+.install-section li + li {
+  margin-top: 0.6rem;
+}
+.install-section li::marker {
+  color: var(--violet);
+  font-weight: 700;
+}
 .prompt-section {
   padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem);
 }
