@@ -16,7 +16,7 @@
 
 import { lookupActionMeta, trustOf } from "@daggler/validators";
 import type { ActionRef, PermissionIR, StepIR } from "@daggler/workflow-ir";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import type { Diagnostic } from "@daggler/validators";
 import { useEditor } from "../lib/store";
 
@@ -467,6 +467,7 @@ function StepRowButton({
 function StepInsp({ jobId, stepIndex }: { jobId: string; stepIndex: number }): ReactNode {
   const { analysis, applyEdit, setSelected } = useEditor();
   const { ir, diagByPath } = analysis;
+  const inputIdPrefix = useId();
 
   const job = ir.jobs.find((j) => j.id === jobId);
   if (!job) return <EmptyState />;
@@ -562,25 +563,36 @@ function StepInsp({ jobId, stepIndex }: { jobId: string; stepIndex: number }): R
       {step.kind === "uses" && step.with && Object.keys(step.with).length > 0 && (
         <Section
           title="with"
-          right={<span className="insp-tag">inputs</span>}
+          right={<span className="insp-count">{Object.keys(step.with).length} inputs</span>}
         >
-          {Object.entries(step.with).map(([k, v]) => (
-            <Field key={k} label={k}>
-              <TextInput
-                mono
-                value={String(v)}
-                onChange={(value) =>
-                  applyEdit({
-                    type: "step.setWith",
-                    jobId,
-                    index: stepIndex,
-                    key: k,
-                    value,
-                  })
-                }
-              />
-            </Field>
-          ))}
+          <div className="insp-kvhead" aria-hidden="true">
+            <span>Key</span>
+            <span>Value</span>
+          </div>
+          <div className="insp-kvlist">
+            {Object.entries(step.with).map(([k, v]) => (
+              <div className="insp-kvrow" key={k}>
+                <label className="insp-kvkey mono" htmlFor={`${inputIdPrefix}-with-${stepIndex}-${encodeURIComponent(k)}`}>
+                  {k}
+                </label>
+                <input
+                  id={`${inputIdPrefix}-with-${stepIndex}-${encodeURIComponent(k)}`}
+                  className="insp-input insp-kvvalue mono"
+                  aria-label={`${k} value`}
+                  value={String(v)}
+                  onChange={(e) =>
+                    applyEdit({
+                      type: "step.setWith",
+                      jobId,
+                      index: stepIndex,
+                      key: k,
+                      value: e.target.value,
+                    })
+                  }
+                />
+              </div>
+            ))}
+          </div>
         </Section>
       )}
 

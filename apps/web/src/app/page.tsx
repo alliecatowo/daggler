@@ -257,7 +257,7 @@ export default function LandingPage() {
   }
 
   return (
-    <body className="site">
+    <div className="site">
       {/* ================================================================
           NAV
           ================================================================ */}
@@ -353,8 +353,28 @@ export default function LandingPage() {
             </a>
           </div>
 
+          <section className="hero__companion" aria-labelledby="hero-companion-title">
+            <div className="hero__companion-copy">
+              <span className="hero__companion-kicker">A separate companion</span>
+              <span className="hero__companion-title" id="hero-companion-title">
+                Daggler for ChatGPT
+              </span>
+              <span className="hero__companion-status">
+                Marketplace review is in progress. It isn’t available to install yet.
+              </span>
+            </div>
+            <a
+              className="hero__companion-link"
+              href="https://github.com/alliecatowo/daggler-plugin"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follow updates <span aria-hidden="true">↗</span>
+            </a>
+          </section>
+
           {/* Fine print */}
-          <div className="hero__note">npx daggler-cli lint · MIT licensed</div>
+          <div className="hero__note">Standalone editor · native YAML · MIT licensed</div>
         </div>
 
         {/* ---- Product shot ---- */}
@@ -818,6 +838,6 @@ export default function LandingPage() {
         .hg-ye { fill: var(--warn); font: 10.5px "Geist Mono", monospace; }
         .hg-hl { fill: var(--accent-soft); }
       `}</style>
-    </body>
+    </div>
   );
 }

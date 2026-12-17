@@ -511,6 +511,12 @@ span.sev-error, span.sev-warning, span.sev-info { color: #fff; }
 .insp-input:focus { border-color: var(--accent-line); box-shadow: 0 0 0 2px var(--accent-soft); }
 .insp-input.mono { font-size: 12px; }
 .insp-textarea { resize: vertical; line-height: 1.5; }
+.insp-kvhead, .insp-kvrow { display: grid; grid-template-columns: minmax(76px, .85fr) minmax(0, 1.5fr); gap: 8px; align-items: center; }
+.insp-kvhead { padding: 0 2px 6px; color: var(--text-faint); font-size: 9px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+.insp-kvlist { display: flex; flex-direction: column; gap: 6px; }
+.insp-kvrow { padding: 6px; background: var(--bg-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); }
+.insp-kvkey { min-width: 0; overflow-wrap: anywhere; color: var(--text-mid); font-size: 10.5px; }
+.insp-input.insp-kvvalue { min-width: 0; padding: 6px 7px; background: var(--bg-inset); font-size: 11.5px; }
 .insp-select-wrap { position: relative; }
 select.insp-input { appearance: none; cursor: pointer; }
 
@@ -593,7 +599,7 @@ select.insp-input { appearance: none; cursor: pointer; }
    Daggler — marketing site styles (landing, dashboard, onboarding shells).
    Depends on tokens.css.
    =========================================================================== */
-body.site { overflow-y: auto; }
+.site { min-height: 100vh; }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
@@ -625,6 +631,14 @@ body.site { overflow-y: auto; }
 .hero__cta { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; }
 .btn--lg { height: 42px; font-size: 14px; padding: 0 20px; border-radius: var(--r-md); }
 .hero__note { font-size: 12.5px; color: var(--text-faint); font-family: var(--mono); }
+.hero__companion { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 580px; margin: 28px auto 18px; padding: 15px 18px; text-align: left; background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.hero__companion-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hero__companion-kicker { color: var(--text-faint); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.hero__companion-title { color: var(--text-hi); font-size: 13px; font-weight: 600; }
+.hero__companion-status { color: var(--text-mid); font-size: 12px; line-height: 1.45; }
+.hero__companion-link { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text-hi); font-size: 11.5px; text-decoration: none; transition: border-color .12s, background .12s; }
+.hero__companion-link:hover { background: var(--bg-2); border-color: var(--border-strong); }
+.hero__companion-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* ---- product shot ------------------------------------------------------- */
 .shot { position: relative; margin: 44px auto 0; max-width: 1080px; }
@@ -723,6 +737,7 @@ body.site { overflow-y: auto; }
   .ladder-feat, .split { grid-template-columns: 1fr; gap: 32px; }
   .split--rev .split__media { order: 0; }
   .nav__links { display: none; }
+  .hero__companion { align-items: flex-start; flex-direction: column; gap: 12px; max-width: 440px; margin-top: 24px; }
 }
 
 /* ===========================================================================
