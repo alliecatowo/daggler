@@ -1,5 +1,11 @@
 # Daggler
 
+[![CI](https://github.com/alliecatowo/daggler/actions/workflows/ci.yml/badge.svg)](https://github.com/alliecatowo/daggler/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/alliecatowo/daggler)](https://github.com/alliecatowo/daggler/releases)
+[![npm](https://img.shields.io/npm/v/daggler-cli)](https://www.npmjs.com/package/daggler-cli)
+[![Homebrew](https://img.shields.io/badge/homebrew-alliecatowo%2Ftap-orange)](https://github.com/alliecatowo/homebrew-tap)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **A semantic workbench for GitHub Actions.**
 
 **[Try it in the browser](https://alliecatowo.github.io/daggler/app/editor/)** · [Docs](https://alliecatowo.github.io/daggler/) · [npm](https://www.npmjs.com/package/daggler-cli)
