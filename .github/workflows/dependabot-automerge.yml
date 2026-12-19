@@ -1,13 +1,20 @@
 name: Dependabot auto-merge
 
-# Standard pattern from GitHub's docs ("Automating Dependabot with GitHub Actions").
-# Patch and minor updates are approved and set to auto-merge; GitHub then merges
-# them only once the branch's REQUIRED status checks pass (see the `require-ci`
-# ruleset), so a PR that breaks CI never lands. Major updates are labelled and
-# left for a human. pull_request_target is safe here: this job never checks out
-# or runs code from the PR, it only reads Dependabot's metadata.
+# Patch and minor updates are set to auto-merge. Nothing merges until the
+# branch's rulesets pass, including one approving review. That review comes from
+# outside this workflow: the ApprovaBot GitHub App reviews pull requests,
+# Dependabot's included, and a person can also approve.
+#
+# Why pull_request: with pull_request_target this workflow ended in
+# startup_failure here. Dependabot's token is read-only by default, and GitHub
+# documents that the `permissions` key raises it:
+# https://docs.github.com/en/code-security/dependabot/troubleshooting-dependabot/troubleshooting-dependabot-on-github-actions#changing-github_token-permissions
+# Seen working: alliecatowo/jupyterlite-web-mcp#135, auto-merge enabled by
+# github-actions on a Dependabot PR from a pull_request run.
+# Only runs that Dependabot triggers are handled, so a person's push never arms
+# auto-merge. No PR code is checked out or run.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -17,7 +24,7 @@ permissions:
 jobs:
   dependabot:
     runs-on: ubuntu-latest
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]'
     steps:
       - name: Fetch Dependabot metadata
         id: metadata
@@ -25,11 +32,9 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Approve and enable auto-merge (patch and minor)
+      - name: Enable auto-merge (patch and minor)
         if: steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor'
-        run: |
-          gh pr review --approve "$PR_URL" || echo "approval not possible, relying on required checks only"
-          gh pr merge --auto --squash "$PR_URL"
+        run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -40,5 +45,6 @@ jobs:
           gh label create major-update --color D93F0B --description "Major version bump, needs a human" 2>/dev/null || true
           gh pr edit "$PR_URL" --add-label major-update
         env:
+          GH_REPO: ${{ github.repository }}
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
