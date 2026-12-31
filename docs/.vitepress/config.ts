@@ -8,7 +8,8 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   // /app/ is the static web editor, copied into the site by the docs workflow.
-  ignoreDeadLinks: [/\/app\//],
+  // /plugin/ is served from docs/public/plugin/ as static HTML.
+  ignoreDeadLinks: [/\/app\//, /\/plugin\//],
   head: [
     ["link", { rel: "icon", type: "image/svg+xml", href: `${process.env.DOCS_BASE ?? "/daggler/"}favicon.svg` }],
     ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
@@ -25,6 +26,7 @@ export default defineConfig({
     logo: { light: "/logo-light.svg", dark: "/logo-dark.svg", alt: "" },
     nav: [
       { text: "Try it", link: "/app/editor/", target: "_self" },
+      { text: "Plugin", link: "/plugin/", target: "_self" },
       { text: "Guide", link: "/guide/getting-started" },
       { text: "CLI", link: "/reference/cli" },
       { text: "Rules", link: "/reference/policy-rules" },

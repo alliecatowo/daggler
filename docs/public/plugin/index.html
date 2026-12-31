@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Inspect the exact failed GitHub Actions attempt and review a private workflow repair before any GitHub change."
+      content="Inspect the exact failed GitHub Actions attempt and review a private workflow repair inside ChatGPT, Codex, and Claude."
     />
     <title>Daggler | Review GitHub Actions fixes</title>
     <link
@@ -18,16 +18,16 @@
     />
     <meta
       property="og:description"
-      content="Follow a failed GitHub Actions attempt from step log to private YAML diff."
+      content="Follow a failed GitHub Actions attempt from step log to private YAML diff in ChatGPT, Codex, and Claude."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://alliecatowo.github.io/daggler/plugin/" />
     <meta property="og:image" content="https://alliecatowo.github.io/daggler/plugin/assets/graph-poster-wide.png" />
     <meta property="og:image:width" content="960" />
     <meta property="og:image:height" content="540" />
-    <meta property="og:image:alt" content="Daggler’s workflow dependency graph inside ChatGPT Work" />
+    <meta property="og:image:alt" content="Daggler’s workflow dependency graph and failed-step inspection" />
     <link rel="icon" href="assets/daggler-mark.png" />
-    <link rel="stylesheet" href="site.css?v=install-015" />
+    <link rel="stylesheet" href="site.css?v=published-015" />
     <script src="walkthrough.js" defer></script>
   </head>
   <body>
@@ -39,6 +39,8 @@
           Daggler
         </a>
         <nav class="top-nav" aria-label="Main">
+          <a href="#install">Install</a>
+          <a href="#pricing">Pricing</a>
           <a href="#demo">Demo</a>
           <a href="#walkthrough">Example</a>
           <a href="../app/editor/">Workbench</a>
@@ -51,8 +53,8 @@
         <div class="frame hero">
           <div class="hero-content">
             <p class="eyebrow">
-              <span class="preview-dot" aria-hidden="true"></span> GitHub
-              Actions in ChatGPT
+              <span class="live-dot" aria-hidden="true"></span> Published ·
+              ChatGPT, Codex &amp; Claude
             </p>
             <h1 id="hero-title">
               Inspect the failure.<br />
@@ -63,13 +65,13 @@
               workflow repair before any GitHub change.
             </p>
             <div class="hero-actions">
-              <a class="button-primary" href="#demo">Watch the 90-second demo</a>
-              <a class="button-secondary" href="#walkthrough">Try the example</a>
+              <a class="button-primary" href="#install">Install Daggler</a>
+              <a class="button-secondary" href="#demo">Watch the 90-second demo</a>
             </div>
             <p class="release-note">
-              <strong>Daggler 0.1.5 is in marketplace review.</strong>
-              We’re targeting December 25, 2026, subject to approval.
-              <a href="#install">Use Daggler today</a>
+              <strong>Daggler is now published in the ChatGPT Plugin Directory.</strong>
+              Install directly in ChatGPT, run locally in Codex, or install the native Claude MCP extension.
+              <a href="#pricing">Hosted plans coming soon</a>
             </p>
           </div>
 
@@ -307,60 +309,165 @@
       </section>
 
       <section class="frame install-section" id="install" aria-labelledby="install-title" tabindex="-1">
-        <div>
-          <h2 id="install-title">Use Daggler today</h2>
-          <h3>Install locally in Codex</h3>
+        <div class="install-intro">
+          <h2 id="install-title">Install Daggler</h2>
           <p>
-            Inspect workflow YAML and check it without connecting GitHub.
-            You’ll need Git, <code>zip</code>, <a href="https://mise.jdx.dev/getting-started.html">mise</a>,
-            and a <a href="https://developers.openai.com/codex/cli/">Codex CLI</a>
-            that allows local plugins. Tested on macOS with CLI 0.175.0.
+            Use the published plugin in ChatGPT, pack the native MCP Apps extension for Claude,
+            or run locally in Codex without connecting GitHub.
+            For a preview without setup, <a href="#demo">watch the demo</a> or
+            <a href="#walkthrough">try the example</a>.
           </p>
-          <pre><code>git clone https://github.com/alliecatowo/daggler-plugin.git
+        </div>
+        <div class="install-grid">
+          <article class="install-card install-card-featured">
+            <p class="install-status install-status-live">Published · Live now</p>
+            <h3>ChatGPT</h3>
+            <p>
+              Install Daggler directly from the ChatGPT Plugin Directory. Availability
+              depends on your plan, region, and workspace settings.
+              <a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt">OpenAI’s plugin guide</a>
+            </p>
+            <ol>
+              <li>Open <a href="https://chatgpt.com/plugins">Plugins</a> in ChatGPT and search for <strong>Daggler</strong>.</li>
+              <li>Review the included apps and select <strong>Install plugin</strong>.</li>
+              <li>If prompted, select <strong>Connect</strong>, sign in with the GitHub account that has access to your repository, and review permissions before authorizing.</li>
+              <li>In a chat, mention <strong>@Daggler</strong>, paste a GitHub Actions run link, and ask “Which step failed in this attempt?”</li>
+            </ol>
+            <details class="custom-server-note">
+              <summary>Connect a custom MCP server (workspace admins)</summary>
+              <p>
+                Business admins and owners—plus Enterprise and Edu members granted
+                <strong>Create plugins with MCPs</strong>—can add
+                <code>https://daggler-mcp.onrender.com/mcp</code> under
+                <a href="https://chatgpt.com/plugins">Plugins</a> → <strong>+</strong> →
+                <strong>Add custom MCP server</strong> with mixed authentication for public tools
+                and GitHub OAuth.
+                <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">Check workspace permissions</a>
+              </p>
+            </details>
+          </article>
+
+          <article class="install-card">
+            <p class="install-status">Native MCP Apps</p>
+            <h3>Claude Desktop &amp; Claude Code</h3>
+            <p>
+              Built strictly on <code>@modelcontextprotocol/ext-apps</code> and
+              <code>@modelcontextprotocol/sdk</code> with zero OpenAI SDK dependencies.
+            </p>
+            <pre><code>git clone https://github.com/alliecatowo/daggler-plugin.git
+cd daggler-plugin
+mise run bootstrap
+mise run claude:pack</code></pre>
+            <p>
+              Open <code>dist/daggler-claude.mcpb</code> in Claude Desktop, or load the
+              repository root in Claude Code via <code>.claude-plugin/plugin.json</code>.
+              <a href="https://github.com/alliecatowo/daggler-plugin/blob/main/docs/claude-extension.md">Claude setup guide</a>
+            </p>
+          </article>
+
+          <article class="install-card">
+            <p class="install-status">Local plugin</p>
+            <h3>Codex</h3>
+            <p>
+              Inspect workflow YAML and run static checks without connecting GitHub.
+              You’ll need Git, <code>zip</code>, <a href="https://mise.jdx.dev/getting-started.html">mise</a>,
+              and a <a href="https://developers.openai.com/codex/cli/">Codex CLI</a>
+              that allows local plugins. Tested on macOS with CLI 0.175.0.
+            </p>
+            <pre><code>git clone https://github.com/alliecatowo/daggler-plugin.git
 cd daggler-plugin
 cat mise.toml</code></pre>
-          <p>Review the tasks before trusting the checkout. Then build and install the plugin.</p>
-          <pre><code>mise trust
+            <p>Review the tasks before trusting the checkout. Then build and install the plugin.</p>
+            <pre><code>mise trust
 mise run bootstrap
 mise run plugin:pack
 codex plugin marketplace add .
 codex plugin add daggler@daggler-dev
 codex plugin list --marketplace daggler-dev</code></pre>
+            <p>
+              Look for <strong>installed, enabled</strong>. Start a session here with
+              <code>mise exec -- codex</code> so Node 24 is available.
+              <a href="https://github.com/alliecatowo/daggler-plugin#install-locally-in-codex">Full local setup</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="frame pricing-section" id="pricing" aria-labelledby="pricing-title" tabindex="-1">
+        <div class="section-intro">
+          <div>
+            <p class="caption-label pricing-kicker">Coming soon · Hosted plans</p>
+            <h2 id="pricing-title">One account across ChatGPT, Codex, and Claude.</h2>
+          </div>
           <p>
-            Look for <strong>installed, enabled</strong>. Keep this checkout and start a new
-            session here with <code>mise exec -- codex</code> so Node 24 is available.
-            Paste sample YAML and ask “Use Daggler to validate this workflow.”
-            <a href="https://github.com/alliecatowo/daggler-plugin#install-locally-in-codex">Full local setup</a>
+            Billing is not live yet—this is an early preview of planned hosted tiers.
+            The local CLI, Codex local plugin, Claude <code>.mcpb</code>, and standalone
+            browser workbench remain free for qualifying users under the PolyForm Small Business License 1.0.0.
           </p>
         </div>
-        <div>
-          <h3>Connect in ChatGPT on the web</h3>
-          <p>
-            Business admins and owners can add a custom server. Enterprise and Edu
-            admins, owners, and members granted <strong>Create plugins with MCPs</strong>
-            can also use this route.
-            <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">Check workspace permissions</a>
-          </p>
-          <ol>
-            <li>Open <a href="https://chatgpt.com/plugins">Plugins</a> → <strong>+</strong> → <strong>Add custom MCP server</strong>. Name it Daggler.</li>
-            <li>Under <strong>Connection</strong>, enter <code>https://daggler-mcp.onrender.com/mcp</code> and choose mixed authentication for public tools and GitHub OAuth.</li>
-            <li>Review the warning. If you trust the server, select <strong>Create as a plugin</strong>, review the tools, and install it.</li>
-            <li>In a new chat, type <strong>@</strong>, select Daggler, and ask “Open Daggler.” For live runs, choose <strong>Browse GitHub</strong> and review permissions before signing in with your own GitHub account.</li>
-          </ol>
-          <p>
-            Live runs require a repository you can access through the Daggler GitHub App.
-            We verified public tools and the sign-in prompt. Personal GitHub sign-in
-            through this custom connection remains unverified.
-          </p>
-          <h3>After marketplace approval</h3>
-          <p>
-            Once listed, search for Daggler in Plugins, choose <strong>Install plugin</strong>
-            if shown, then <strong>Connect</strong> if prompted. Availability depends on
-            your plan, region, and workspace settings.
-            <a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt">OpenAI’s plugin guide</a>
-          </p>
-          <p>For a preview without setup, <a href="#demo">watch the demo</a> or <a href="#walkthrough">try the example</a>.</p>
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div class="pricing-card-head">
+              <h3>Free</h3>
+              <span class="pricing-badge pricing-badge-live">Available now</span>
+            </div>
+            <p class="pricing-price">$0</p>
+            <p class="pricing-subtitle">Local &amp; starter</p>
+            <ul class="pricing-list">
+              <li>Local Codex plugin, Claude <code>.mcpb</code> / Claude Code plugin, CLI &amp; browser workbench</li>
+              <li>Public static validation (<code>POL001–010</code>, <code>AGENT001–003</code>, <code>actionlint</code>) &amp; fixture demo</li>
+              <li>Light personal GitHub run inspection on the hosted server</li>
+              <li>PolyForm Small Business 1.0.0 (&lt;100 people &amp; &lt;$1M annual revenue)</li>
+            </ul>
+          </article>
+          <article class="pricing-card pricing-card-highlight">
+            <div class="pricing-card-head">
+              <h3>Pro</h3>
+              <span class="pricing-badge">Coming soon</span>
+            </div>
+            <p class="pricing-price">Target $9–$15 <span>/ mo</span></p>
+            <p class="pricing-subtitle">Individual developers</p>
+            <ul class="pricing-list">
+              <li>Unlimited private repositories &amp; live attempt logs across ChatGPT, Codex &amp; Claude</li>
+              <li>Persistent private workflow drafts &amp; revision diff history</li>
+              <li>PR-scoped workflow browsing &amp; CI failure watch notifications</li>
+              <li>Single subscription across every supported host</li>
+            </ul>
+          </article>
+          <article class="pricing-card">
+            <div class="pricing-card-head">
+              <h3>Team</h3>
+              <span class="pricing-badge">Coming soon</span>
+            </div>
+            <p class="pricing-price">Target $19–$29 <span>/ seat / mo</span></p>
+            <p class="pricing-subtitle">Collaborative CI teams</p>
+            <ul class="pricing-list">
+              <li>Shared organization workspace &amp; centralized GitHub App management</li>
+              <li>Shared draft reviews, revision history &amp; approval audit trail</li>
+              <li>Custom policy packs &amp; higher CI watch/event throughput</li>
+              <li>Priority support</li>
+            </ul>
+          </article>
+          <article class="pricing-card">
+            <div class="pricing-card-head">
+              <h3>Enterprise &amp; Commercial</h3>
+              <span class="pricing-badge">Coming soon</span>
+            </div>
+            <p class="pricing-price">Custom</p>
+            <p class="pricing-subtitle">Organizations &amp; self-hosted</p>
+            <ul class="pricing-list">
+              <li>PolyForm Small Business commercial license (100+ people or $1M+ revenue)</li>
+              <li>Dedicated deployment or self-hosted Docker &amp; GitHub Enterprise Server</li>
+              <li>SSO / SAML, custom retention windows &amp; audit exports</li>
+              <li>Direct engineering support</li>
+            </ul>
+          </article>
         </div>
+        <p class="pricing-footnote">
+          Planned tiers and target pricing may change before billing launches.
+          Interested in early access or commercial licensing?
+          Email <a href="mailto:me+daggler@allisons.dev">me+daggler@allisons.dev</a>.
+        </p>
       </section>
 
       <section class="frame prompt-section" aria-labelledby="prompt-title">
@@ -385,7 +492,7 @@ codex plugin list --marketplace daggler-dev</code></pre>
         </div>
       </section>
       <section class="frame demo-section" id="demo" aria-labelledby="demo-heading" tabindex="-1">
-        <h2 id="demo-heading">See Daggler in ChatGPT Work</h2>
+        <h2 id="demo-heading">See Daggler in action</h2>
         <p>Follow a failed Actions step to a private workflow repair. Recorded with a synthetic workflow and captions.</p>
         <video controls playsinline preload="metadata" width="960" height="540" poster="assets/graph-poster-wide.png" aria-label="Narrated Daggler walkthrough with selected workflow views">
           <source src="assets/graph-demo-hd.mp4" type="video/mp4">
