@@ -152,6 +152,7 @@ const SHEETS = 6;
         </p>
         <div class="cta">
           <a class="btn solid" :href="withBase('/app/editor/')" target="_self">Open the editor</a>
+          <a class="btn" :href="withBase('/plugin/')" target="_self">ChatGPT &amp; Claude plugin</a>
           <a class="btn" :href="withBase('/guide/getting-started')">Get started</a>
           <code class="cmd" aria-label="install command"><span>$</span> npx daggler-cli lint</code>
         </div>
@@ -422,6 +423,9 @@ daggler lint</pre>
             <pre class="cmdblock">git clone https://github.com/alliecatowo/daggler
 cd daggler && pnpm install
 pnpm --filter @daggler/web dev   # http://localhost:3737</pre>
+          </li>
+          <li>
+            <p>Install the published ChatGPT plugin, native Claude MCP extension, or local Codex plugin: <a :href="withBase('/plugin/')" target="_self">alliecatowo.github.io/daggler/plugin</a>.</p>
           </li>
         </ol>
         <div class="tblock">
